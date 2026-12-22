@@ -1,4 +1,0 @@
-{
-  // Office PCs often block PowerShell scripts (npm too), so terminals here open as Command Prompt.
-  "terminal.integrated.defaultProfile.windows": "Command Prompt"
-}

@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
-  <!-- About this file: the web API project. No NuGet packages needed. -->
-  <ItemGroup>
-    <InternalsVisibleTo Include="ServiceDesk.Tests" />
-  </ItemGroup>
-</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- About this file: the leave calculator, a small class library. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeaveCalculator.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+<Solution>
+  <!-- About this file: lists this demo's projects, so "dotnet test" in this folder builds and tests them all. -->
+  <Project Path="src/LeaveCalculator/LeaveCalculator.csproj" />
+  <Project Path="tests/LeaveCalculator.Tests/LeaveCalculator.Tests.csproj" />
+</Solution>

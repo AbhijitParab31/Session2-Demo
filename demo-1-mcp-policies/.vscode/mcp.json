@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "policies": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/PolicyServer", "--property:OutDir=../../.run/server/"],
+      "env": { "POLICIES_PATH": "${workspaceFolder}/policies" }
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}
