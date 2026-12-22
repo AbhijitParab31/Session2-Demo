@@ -2,8 +2,9 @@ using ServiceDesk.Api;
 
 namespace ServiceDesk.Tests;
 
-// About this file: characterisation tests. They pin what the SLA code does TODAY, right or wrong,
-// so a change shows exactly which behaviour moved. See specs/002-sla-rules.
+// About this file: characterisation tests. They pinned what the SLA code did before the change;
+// in task T2 the first two were changed to the new numbers, as specs/002-sla-rules says.
+// The third pins what the spec says must not change.
 public sealed class SlaCharacterisationTests
 {
     private readonly TicketService _service = new(new FixedTime(new DateTimeOffset(2026, 3, 10, 12, 0, 0, TimeSpan.Zero)));
@@ -13,13 +14,13 @@ public sealed class SlaCharacterisationTests
     {
         var breached = _service.GetAll().Where(t => t.SlaBreached).Select(t => t.Id).Order();
 
-        Assert.Equal("T-101, T-105, T-106", string.Join(", ", breached));
+        Assert.Equal("T-101, T-104", string.Join(", ", breached));
     }
 
     [Fact]
     public void Characterisation_summary_today()
     {
-        Assert.Equal(new TicketSummary(5, 3), _service.GetSummary());
+        Assert.Equal(new TicketSummary(5, 2), _service.GetSummary());
     }
 
     [Fact]

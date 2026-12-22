@@ -1,4 +1,5 @@
 // About this file: the table of tickets. The API decides slaBreached; this only shows it.
+// A resolved ticket says Closed in the SLA column.
 import type { Ticket } from '../types';
 
 const statusText: Record<Ticket['status'], string> = { Open: 'Open', InProgress: 'In progress', Resolved: 'Resolved' };
@@ -30,7 +31,9 @@ export function TicketTable({ tickets }: { tickets: Ticket[] }) {
             <td>{statusText[ticket.status]}</td>
             <td>{ticket.ageHours} h</td>
             <td>
-              {ticket.slaBreached ? (
+              {ticket.status === 'Resolved' ? (
+                <span className="label done">Closed</span>
+              ) : ticket.slaBreached ? (
                 <span className="label bad">Breached</span>
               ) : (
                 <span className="label ok">Within {ticket.slaHours} h</span>

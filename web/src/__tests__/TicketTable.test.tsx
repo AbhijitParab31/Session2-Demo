@@ -21,4 +21,10 @@ describe('TicketTable', () => {
     render(<TicketTable tickets={[]} />);
     expect(screen.getByText('No tickets.')).toBeInTheDocument();
   });
+
+  it('shows Closed for a resolved ticket', () => {
+    const resolved = { ...tickets[0], id: 'T-105', title: 'Build server disk is full', status: 'Resolved' as const };
+    render(<TicketTable tickets={[resolved]} />);
+    expect(screen.getByText('Build server disk is full').closest('tr')).toHaveTextContent('Closed');
+  });
 });

@@ -13,3 +13,4 @@ th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #d5
 .label.ok { background: #e2f3e5; color: #1f6b33; }
 .label.bad { background: #fde4e1; color: #b42318; }
 .error { background: #fde4e1; border-radius: 8px; padding: 0.5rem 1rem; }
+.label.done { background: #e8ebef; color: #56657a; }

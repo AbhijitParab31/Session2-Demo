@@ -76,14 +76,16 @@ public sealed class TicketService
     /// <summary>How many hours a ticket of this priority may stay unresolved.</summary>
     public static int SlaHours(Priority priority) => priority switch
     {
-        Priority.Critical => 4,
+        Priority.Critical => 2,
         Priority.High => 8,
         Priority.Medium => 24,
         _ => 72,
     };
 
-    /// <summary>A ticket breaches its SLA when it is older than its SLA hours.</summary>
-    public bool IsBreached(Ticket ticket) => Now() - ticket.CreatedAt > TimeSpan.FromHours(SlaHours(ticket.Priority));
+    /// <summary>A ticket breaches its SLA when it is not resolved and is older than its SLA hours.</summary>
+    public bool IsBreached(Ticket ticket) =>
+        ticket.Status != TicketStatus.Resolved
+        && Now() - ticket.CreatedAt > TimeSpan.FromHours(SlaHours(ticket.Priority));
 
     private Ticket? Find(string id) =>
         _tickets.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
