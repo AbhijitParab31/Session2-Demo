@@ -17,7 +17,26 @@ public static class TicketEndpoints
         return app;
     }
 
-    internal static Ok<IReadOnlyList<TicketView>> GetAll(TicketService service) => TypedResults.Ok(service.GetAll());
+    // priority is optional. Only the names Low, Medium, High and Critical are accepted (any case);
+    // numbers such as "2" are rejected, although Enum.TryParse would accept them.
+    internal static Results<Ok<IReadOnlyList<TicketView>>, ValidationProblem> GetAll(string? priority, TicketService service)
+    {
+        if (string.IsNullOrWhiteSpace(priority))
+        {
+            return TypedResults.Ok(service.GetAll());
+        }
+
+        var name = Enum.GetNames<Priority>().FirstOrDefault(n => n.Equals(priority.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (name is null)
+        {
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["priority"] = [$"Use one of: {string.Join(", ", Enum.GetNames<Priority>())}."],
+            });
+        }
+
+        return TypedResults.Ok(service.GetAll(Enum.Parse<Priority>(name)));
+    }
 
     internal static Ok<TicketSummary> GetSummary(TicketService service) => TypedResults.Ok(service.GetSummary());
 

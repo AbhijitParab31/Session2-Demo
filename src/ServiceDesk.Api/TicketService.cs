@@ -28,11 +28,13 @@ public sealed class TicketService
 
     public DateTimeOffset Now() => _time.GetUtcNow();
 
-    public IReadOnlyList<TicketView> GetAll()
+    /// <summary>All tickets, or only those with the given priority.</summary>
+    public IReadOnlyList<TicketView> GetAll(Priority? priority = null)
     {
         lock (_gate)
         {
             return _tickets
+                .Where(t => priority is null || t.Priority == priority)
                 .OrderByDescending(t => t.Priority)
                 .ThenBy(t => t.CreatedAt)
                 .Select(ToView)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "payload=$(cat); if echo \"$payload\" | grep -Eqi 'bash|powershell|terminal|shell' && echo \"$payload\" | grep -Eq 'git[[:space:]]+(push|merge)|--force'; then echo '{\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Agents never push or merge in this repo. A person does that.\"}'; fi; exit 0",
+        "powershell": "$p = [Console]::In.ReadToEnd(); if ($p -match 'bash|powershell|terminal|shell' -and $p -match 'git\\s+(push|merge)|--force') { '{\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Agents never push or merge in this repo. A person does that.\"}' }",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

@@ -9,6 +9,8 @@ async function send<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-export const getTickets = () => send<Ticket[]>('/api/tickets');
+/** All tickets, or only one priority when it is given. */
+export const getTickets = (priority?: string) =>
+  send<Ticket[]>(priority ? `/api/tickets?priority=${encodeURIComponent(priority)}` : '/api/tickets');
 
 export const getSummary = () => send<TicketSummary>('/api/tickets/summary');

@@ -60,4 +60,25 @@ public sealed class TicketApiTests(WebApplicationFactory<Program> factory)
         var ticket = await response.Content.ReadFromJsonAsync<TicketView>();
         Assert.True(ticket!.CommentCount >= 1);
     }
+
+    [Fact]
+    public async Task Filter_by_priority_returns_only_that_priority()
+    {
+        var tickets = await _client.GetFromJsonAsync<List<TicketView>>("/api/tickets?priority=critical");
+
+        Assert.NotNull(tickets);
+        Assert.NotEmpty(tickets);
+        Assert.All(tickets, t => Assert.Equal("Critical", t.Priority));
+    }
+
+    [Fact]
+    public async Task Unknown_priority_returns_400()
+    {
+        foreach (var value in new[] { "Urgent", "2" })
+        {
+            var response = await _client.GetAsync($"/api/tickets?priority={value}");
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+    }
 }

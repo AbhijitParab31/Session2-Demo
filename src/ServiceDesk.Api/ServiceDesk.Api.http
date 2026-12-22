@@ -5,6 +5,12 @@
 ### All tickets
 GET {{api}}/api/tickets
 
+### Only the Critical tickets
+GET {{api}}/api/tickets?priority=Critical
+
+### An unknown priority (400)
+GET {{api}}/api/tickets?priority=Urgent
+
 ### The two numbers at the top of the page
 GET {{api}}/api/tickets/summary
 
