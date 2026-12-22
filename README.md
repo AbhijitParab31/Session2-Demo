@@ -14,12 +14,12 @@ All names, dates and numbers are made up.
 
 | Folder | Topic | What the audience sees | Time |
 | --- | --- | --- | --- |
-| `demo-1-mcp-policies` | MCP, simple: Copilot answers from **our own documents** (RAG) | Copilot calls `search_policies` and answers "5 days, by 31 March", naming the **annual-leave** policy | 8 min |
-| `demo-2-mcp-leave-data` | MCP, medium: **live data**, a **write action** that needs approval, a **key** that is never stored | Copilot books leave for Rahul only after you click **Allow**; a booking for Meera is refused by the code | 10 min |
-| `demo-3-spec-new-feature` | Spec-driven, **new feature** (greenfield): `/specify`, `/plan`, `/tasks`, `/implement` | A reviewed spec for **half-day leave**, then one task done test first | 12 min |
-| `demo-4-spec-existing-code` | Spec-driven, **existing code** (brownfield), with a **chain of agents** | Payroll deducts weekends: **8 days → 6**, January total **17 → 13**, test first | 15 min |
+| `demo-1-mcp-policies` | MCP, simple: Copilot answers from **our own documents** (RAG) | Copilot calls `search_policies` and answers "5 days, by 31 March", naming the **annual-leave** policy | 5 min |
+| `demo-2-mcp-leave-data` | MCP, medium: **live data**, a **write action** that needs approval, a **key** that is never stored | Copilot books leave for Rahul only after you click **Allow**; a booking for Meera is refused by the code | 7 min |
+| `demo-3-spec-new-feature` | Spec-driven, **new feature** (greenfield): `/specify`, `/plan`, `/tasks`, `/implement` | A reviewed spec for **half-day leave**, then one task done test first | 8 min |
+| `demo-4-spec-existing-code` | Spec-driven, **existing code** (brownfield), with a **chain of agents** | Payroll deducts weekends: **8 days → 6**, January total **17 → 13**, test first | 10 min |
 
-The rest of the 90 minutes is slides: concepts before each demo, measuring the gains, and the close.
+The session is 60 minutes. The rest is slides: what MCP and spec-driven development are, why they matter and how they work, before each pair of demos.
 
 ---
 
@@ -62,7 +62,7 @@ If anything fails here, see section 6 before the session.
 
 Every demo follows the same pattern: **Open** the folder, **Check** the starting point, run the **Copilot** steps, then **Reset**. Each Copilot step gives the exact text to type and what you should see. Copilot's wording changes from run to run; the **facts and numbers** in each *Expect* line are what matter.
 
-### Demo 1 · MCP: Copilot answers from our own documents (8 min)
+### Demo 1 · MCP: Copilot answers from our own documents (5 min)
 
 **Why:** Copilot knows public knowledge, not your company's rules. An MCP server lets it look things up in your own documents instead of guessing.
 
@@ -102,7 +102,7 @@ Every demo follows the same pattern: **Open** the folder, **Check** the starting
 
 ---
 
-### Demo 2 · MCP: live data, a write that needs approval, a key that's never stored (10 min)
+### Demo 2 · MCP: live data, a write that needs approval, a key that's never stored (7 min)
 
 **Why:** Reading documents is safe. The real value comes when Copilot can read live data and act on it, and that needs guardrails: read-only tools by default, your approval for every write, keys never stored in files, and business rules checked in code.
 
@@ -146,7 +146,7 @@ Every demo follows the same pattern: **Open** the folder, **Check** the starting
 
 ---
 
-### Demo 3 · Spec-driven development: a new feature (12 min)
+### Demo 3 · Spec-driven development: a new feature (8 min)
 
 **Why:** "Add half days" sounds simple, but a one-line prompt leaves Copilot to guess the details. A short spec gives it testable criteria and a list of what must not change, and a person reviews the spec, then the plan, then the tasks, before any code.
 
@@ -170,14 +170,14 @@ Every demo follows the same pattern: **Open** the folder, **Check** the starting
    **Expect:** `tasks.md` with about 3 tasks, each with *Files*, *Test first* and *Done when*. Click **Keep**.
 5. Type `/implement`, press **Enter**, accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
    **Expect:** Copilot writes the test first and runs it: it **fails** (or doesn't build yet). Then it changes `LeaveRequest.cs`, runs `dotnet test` again: **all pass**. It ticks T1 in `tasks.md` and stops.
-6. Say: "The other tasks run the same way, each reviewed. Here's the finished result." Then **File > Open Folder** → `finished/demo-3-spec-new-feature`, **Terminal > Run Task > Run tests**. **Expect:** `Passed: 11`.
+6. Short of time? Skip step 5 and go straight to this one. Say: "The other tasks run the same way, each reviewed. Here's the finished result." Then **File > Open Folder** → `finished/demo-3-spec-new-feature`, **Terminal > Run Task > Run tests**. **Expect:** `Passed: 11`.
 
 **Reset**
 - Reopen `demo-3-spec-new-feature`. Open **Source Control** (**Ctrl+Shift+G**), point at **Changes**, click **Discard All Changes**, confirm. This also deletes the new `specs/001-half-day-leave` folder and test file.
 
 ---
 
-### Demo 4 · Spec-driven development on existing code, with a chain of agents (15 min)
+### Demo 4 · Spec-driven development on existing code, with a chain of agents (10 min)
 
 **Why:** Changing existing code is where real risk is. First pin what the code does **today** with tests, then change the tests to the new numbers and watch them fail, then make the smallest fix. Three agents each do one job and hand over with a button, and a person reviews between each.
 
@@ -209,7 +209,7 @@ Every demo follows the same pattern: **Open** the folder, **Check** the starting
    **Expect:** the picker switches to **implementer**. It adds characterisation tests with today's numbers (8, 4, 2, 17). `dotnet test`: **all pass** (8 tests in the finished version; Copilot may write a few more or fewer). T1 ticked; it stops.
 4. Click **Next task**, press **Enter**, click **Allow**.
    **Expect:** T2 changes those tests to 6, 2, 0 and 13. `dotnet test`: the changed tests **fail** (4 in the finished version) and the 4 old tests pass. Say: "Red, on purpose. The failing tests describe exactly what we're about to change."
-5. Click **Next task**, press **Enter**, click **Allow**.
+5. Click **Next task**, press **Enter**, click **Allow**. (Short of time? Open `finished/demo-4-spec-existing-code` instead and show its tests and report.)
    **Expect:** T3 changes only `DaysToDeduct` in `LeaveDeduction.cs` to skip Saturdays and Sundays. `dotnet test`: **all pass** (8 tests).
 6. **Terminal > Run Task > Show the January leave report**. **Expect:** Rahul **6 days**, Meera **2 days**, total **13 days**.
 7. Optional: click **Review the change**, press **Enter**. **Expect:** the **reviewer** agent returns a findings table and changes nothing.
