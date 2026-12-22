@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "servicedesk": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/ServiceDesk.Mcp", "--property:OutDir=../../.run/mcp/"],
+      "env": { "RUNBOOKS_PATH": "${workspaceFolder}/docs/runbooks" }
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}
