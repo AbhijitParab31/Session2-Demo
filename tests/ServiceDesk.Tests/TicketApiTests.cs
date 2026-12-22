@@ -36,4 +36,28 @@ public sealed class TicketApiTests(WebApplicationFactory<Program> factory)
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Comment_without_an_api_key_returns_401()
+    {
+        var response = await _client.PostAsJsonAsync("/api/tickets/T-103/comments", new { text = "Hello" });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Comment_with_a_key_is_added_to_the_ticket()
+    {
+        var request = new HttpRequestMessage(HttpMethod.Post, "/api/tickets/T-103/comments")
+        {
+            Content = JsonContent.Create(new { text = "Paper tray refilled." }),
+        };
+        request.Headers.Add("X-Api-Key", "test-key");
+
+        var response = await _client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var ticket = await response.Content.ReadFromJsonAsync<TicketView>();
+        Assert.True(ticket!.CommentCount >= 1);
+    }
 }

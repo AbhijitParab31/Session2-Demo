@@ -10,3 +10,10 @@ GET {{api}}/api/tickets/summary
 
 ### One ticket
 GET {{api}}/api/tickets/T-104
+
+### Comment on a ticket (any non-empty key works on a developer PC)
+POST {{api}}/api/tickets/T-104/comments
+Content-Type: application/json
+X-Api-Key: local-test
+
+{ "text": "Checked the health page. Rolling back the last deployment.", "author": "Service desk" }

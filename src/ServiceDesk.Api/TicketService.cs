@@ -49,6 +49,22 @@ public sealed class TicketService
         }
     }
 
+    /// <summary>Adds a comment and returns the ticket, or null when there is no such ticket.</summary>
+    public TicketView? AddComment(string id, string author, string text)
+    {
+        lock (_gate)
+        {
+            var ticket = Find(id);
+            if (ticket is null)
+            {
+                return null;
+            }
+
+            ticket.Comments.Add(new Comment(author, text, Now()));
+            return ToView(ticket);
+        }
+    }
+
     public TicketSummary GetSummary()
     {
         var all = GetAll();

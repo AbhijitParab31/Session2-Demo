@@ -17,3 +17,6 @@ public sealed record TicketView(
 
 /// <summary>The two numbers at the top of the page.</summary>
 public sealed record TicketSummary(int Open, int SlaBreached);
+
+/// <summary>What a caller sends to comment on a ticket. Author is optional.</summary>
+public sealed record NewComment(string? Text, string? Author);
