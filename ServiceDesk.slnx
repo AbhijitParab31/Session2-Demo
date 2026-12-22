@@ -1,0 +1,5 @@
+<Solution>
+  <!-- About this file: lists the .NET projects, so one dotnet build or dotnet test covers them all. -->
+  <Project Path="src/ServiceDesk.Api/ServiceDesk.Api.csproj" />
+  <Project Path="tests/ServiceDesk.Tests/ServiceDesk.Tests.csproj" />
+</Solution>
