@@ -1,0 +1,8 @@
+<Solution>
+  <!-- About this file: lists the Leave Manager projects, so "dotnet test" in this folder builds and tests them all. -->
+  <Project Path="src/LeaveManager.Core/LeaveManager.Core.csproj" />
+  <Project Path="src/LeaveManager.Cli/LeaveManager.Cli.csproj" />
+  <Project Path="src/LeaveManager.Mcp/LeaveManager.Mcp.csproj" />
+  <Project Path="tests/LeaveManager.Tests/LeaveManager.Tests.csproj" />
+  <Project Path="tests/LeaveManager.Mcp.Tests/LeaveManager.Mcp.Tests.csproj" />
+</Solution>

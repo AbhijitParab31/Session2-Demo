@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- About this file: the Leave Manager's rules and data access, a class library. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeaveManager.Tests" />
+  </ItemGroup>
+</Project>

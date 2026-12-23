@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- About this file: a small console app that prints January's leave report, so everyone can see the numbers. -->
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Payroll.Core\Payroll.Core.csproj" />
-  </ItemGroup>
-</Project>

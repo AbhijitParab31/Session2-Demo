@@ -1,0 +1,26 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "hr-system-key",
+      "description": "HR system key (on a developer PC any text works)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "leave": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/LeaveManager.Mcp", "--property:OutDir=../../.run/server/"],
+      "env": {
+        "POLICIES_PATH": "${workspaceFolder}/policies",
+        "LEAVE_DATA_PATH": "${workspaceFolder}/data",
+        "HR_API_KEY": "${input:hr-system-key}"
+      }
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[
+  { "id": "E-101", "name": "Asha", "annualLeft": 18, "sickLeft": 10 },
+  { "id": "E-102", "name": "Rahul", "annualLeft": 12, "sickLeft": 6 },
+  { "id": "E-103", "name": "Meera", "annualLeft": 3, "sickLeft": 9 }
+]

@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "windows": {
+    "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+  },
+  "tasks": [
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": "dotnet test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Show leave days, 25 to 29 Jan 2027",
+      "type": "shell",
+      "command": "dotnet run --project src/LeaveManager.Cli --property:OutDir=../../.run/cli/ -- days 2027-01-25 2027-01-29",
+      "problemMatcher": []
+    },
+    {
+      "label": "Show balances",
+      "type": "shell",
+      "command": "dotnet run --project src/LeaveManager.Cli --property:OutDir=../../.run/cli/ -- balances",
+      "problemMatcher": []
+    }
+  ]
+}

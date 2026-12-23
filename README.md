@@ -1,25 +1,28 @@
-# Session 2 demos: a leave policy helper (.NET only)
+# Session 2 demo: build, change and connect one app (.NET only)
 
-Four short demos for **MCP** and **spec-driven development**, all in .NET, all built around something everyone knows: **leave**.
+One small .NET app, the **Leave Manager**, built live in three steps:
+
+1. **Build it from a spec** (spec-driven development, greenfield)
+2. **Change it safely** (spec-driven development on existing code, brownfield)
+3. **Connect it to Copilot** (MCP)
 
 - **No web page and no React.** You show two things only: **Copilot Chat** and the **terminal**.
-- **No branches to switch.** Each demo is its own folder. You open it with **File > Open Folder**.
-- **Safety net.** If a live demo goes wrong, the `finished` folder has the end result of demos 3 and 4.
+- **No branches to switch.** Each step is its own folder. You open it with **File > Open Folder**.
+- **Built-in safety net.** Each folder is the finished version of the step before it. If a live step goes wrong, open the next folder.
 
 All names, dates and numbers are made up.
 
 ---
 
-## 1. The four demos at a glance
+## 1. The story at a glance
 
-| Folder | Topic | What the audience sees | Time |
-| --- | --- | --- | --- |
-| `demo-1-mcp-policies` | MCP, simple: Copilot answers from **our own documents** (RAG) | Copilot calls `search_policies` and answers "5 days, by 31 March", naming the **annual-leave** policy | 5 min |
-| `demo-2-mcp-leave-data` | MCP, medium: **live data**, a **write action** that needs approval, a **key** that is never stored | Copilot books leave for Rahul only after you click **Allow**; a booking for Meera is refused by the code | 7 min |
-| `demo-3-spec-new-feature` | Spec-driven, **new feature** (greenfield): `/specify`, `/plan`, `/tasks`, `/implement` | A reviewed spec for **half-day leave**, then one task done test first | 8 min |
-| `demo-4-spec-existing-code` | Spec-driven, **existing code** (brownfield), with a **chain of agents** | Payroll deducts weekends: **8 days → 6**, January total **17 → 13**, test first | 10 min |
+| Folder | Topic | What happens | Key moment | Time |
+| --- | --- | --- | --- | --- |
+| `step-1-greenfield` | Spec-driven, **new app** | A reviewed spec and empty projects. Run `/plan`, `/tasks` and `/implement` for task T1 | Copilot writes the test first, sees it fail, then makes it pass | 10 min |
+| `step-2-brownfield` | Spec-driven, **existing code**, with a **chain of agents** | The finished app from step 1, plus a request: don't deduct public holidays | Leave from 25 to 29 Jan 2027: **5 days → 4** (26 Jan is Republic Day) | 10 min |
+| `step-3-mcp` | **MCP** | The finished app from step 2, plus a C# MCP server that reuses the app's rules | Copilot books Rahul's leave as **4 days** after you click **Allow**; Meera is refused by the code | 10 min |
 
-The session is 60 minutes. The rest is slides: what MCP and spec-driven development are, why they matter and how they work, before each pair of demos.
+The rest of the 60 minutes is slides: what spec-driven development and MCP are, why they matter and how they work.
 
 ---
 
@@ -28,197 +31,155 @@ The session is 60 minutes. The rest is slides: what MCP and spec-driven developm
 **You need:** VS Code with GitHub Copilot Chat (signed in), Git and the .NET 10 SDK.
 
 1. **Get the code.** In VS Code press **Ctrl+Shift+P**, type **Git: Clone**, paste the repository address (for example `https://github.com/AbhijitParab31/Session2-Demo.git`), pick a folder such as `C:\demos`, and click **Open** when asked.
-2. Close that window. From now on you always open **one demo folder at a time**.
-3. **Download the packages for each demo.** Do this once for each of the four folders:
-   1. **File > Open Folder**, pick the demo folder (for example `C:\demos\Session2-Demo\demo-1-mcp-policies`), click **Select Folder**.
+2. Close that window. From now on you always open **one step folder at a time**.
+3. **Download the packages for each step.** Do this once for each of the three folders:
+   1. **File > Open Folder**, pick the step folder (for example `C:\demos\Session2-Demo\step-1-greenfield`), click **Select Folder**.
    2. If VS Code asks **Do you trust the authors?**, click **Yes**.
    3. Menu **Terminal > Run Task > Run tests**.
-   4. Wait for the line that starts with `Passed!`. The first run downloads packages and takes 1 to 3 minutes.
+   4. Wait for it to finish. The first run downloads packages and takes 1 to 3 minutes.
 
    | Folder | Expect |
    | --- | --- |
-   | `demo-1-mcp-policies` | `Passed!  - Failed: 0, Passed: 4` |
-   | `demo-2-mcp-leave-data` | `Passed!  - Failed: 0, Passed: 4` |
-   | `demo-3-spec-new-feature` | `Passed!  - Failed: 0, Passed: 4` |
-   | `demo-4-spec-existing-code` | `Passed!  - Failed: 0, Passed: 4` |
+   | `step-1-greenfield` | `Build succeeded` and no tests yet (the app isn't built) |
+   | `step-2-brownfield` | `Passed!  - Failed: 0, Passed: 12` |
+   | `step-3-mcp` | Two lines: `Passed: 15` (LeaveManager.Tests) and `Passed: 4` (LeaveManager.Mcp.Tests) |
 
 > Terminals in these folders open as **Command Prompt**, because many office PCs block PowerShell scripts. Nothing here is a script file.
 
 ## 3. Dry run (10 minutes, on the day)
 
-Do these in order, on the PC and network you will present from:
+Do these on the PC and network you will present from:
 
-1. Open `demo-1-mcp-policies`. Open `.vscode/mcp.json` and click **Start** above `"policies"`. Wait for **Running** and **3 tools** (the first start builds the server: up to 30 seconds). Click **Stop**.
-2. Open `demo-2-mcp-leave-data`. In `.vscode/mcp.json` click **Start** above `"leave"`, type `demo-key` in the password box, press **Enter**. Wait for **Running** and **6 tools**. Click **Stop**.
-3. Open `demo-3-spec-new-feature`. In Copilot Chat set the picker to **Agent**, type `/` and check that **specify**, **plan**, **tasks** and **implement** are in the list. Press **Esc**.
-4. Open `demo-4-spec-existing-code`. In Copilot Chat open the agent picker and check that **spec-writer**, **planner**, **implementer** and **reviewer** are listed.
-5. In Copilot Chat, set the model you will use for the session and keep it the same for all demos.
-
-If anything fails here, see section 6 before the session.
+1. Open `step-1-greenfield`. In Copilot Chat set the picker to **Agent**, type `/` and check that **plan**, **tasks** and **implement** are in the list. Press **Esc**.
+2. Open `step-2-brownfield`. In Copilot Chat open the agent picker and check that **spec-writer**, **planner**, **implementer** and **reviewer** are listed.
+3. Open `step-3-mcp`. Open `.vscode/mcp.json`, click **Start** above `"leave"`, type `demo-key` in the password box and press **Enter**. Wait for **Running** and **6 tools** (the first start builds the server: up to 30 seconds). Click **Stop**.
+4. In Copilot Chat, choose the model you will use for the session and keep it for all three steps.
 
 ---
 
-## 4. Running the demos
+## 4. Running the demo
 
-Every demo follows the same pattern: **Open** the folder, **Check** the starting point, run the **Copilot** steps, then **Reset**. Each Copilot step gives the exact text to type and what you should see. Copilot's wording changes from run to run; the **facts and numbers** in each *Expect* line are what matter.
+Each step follows the same pattern: **Open** the folder, **Check** the starting point, run the **Copilot** steps, then **Reset**. Copilot's wording changes from run to run; the **facts and numbers** in each *Expect* line are what matter.
 
-### Demo 1 · MCP: Copilot answers from our own documents (5 min)
+### Step 1 · Build the Leave Manager from a spec (greenfield, 10 min)
 
-**Why:** Copilot knows public knowledge, not your company's rules. An MCP server lets it look things up in your own documents instead of guessing.
+**Why:** A one-line prompt like "build a leave app" leaves Copilot to guess the details. Here the details are agreed in a one-page spec first, and Copilot builds from it, one reviewed step at a time.
 
-**Say first:** "Here are four HR policies as plain Markdown files, and a small C# console app, an MCP server, that lets Copilot search them. Watch Copilot look the answer up rather than make it up."
+**Say first:** "HR asked for a small leave app. The team turned the request into this one-page spec and reviewed it. Now watch Copilot plan and build from the spec, not from a guess."
 
 **Open**
-1. **File > Open Folder** → `demo-1-mcp-policies` → **Select Folder**.
+1. **File > Open Folder** → `step-1-greenfield` → **Select Folder**.
 
 **Check**
-1. In the Explorer panel, open `policies/annual-leave.md`. Point at **Carry over**: 5 days, used by 31 March.
-2. Open `src/PolicyServer/PolicyTools.cs`. Point at three things: `[McpServerTool]`, `ReadOnly = true` and the `[Description]` text ("this is how Copilot decides when to call the tool").
-3. Open `.vscode/mcp.json`. Point at `"policies"` (our server, started on this PC) and `"microsoft-learn"` (a hosted server).
+1. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `Leave Manager is not built yet.`
+2. Open `requests/001-leave-manager.md` (the HR lead's request), then `specs/001-leave-manager/spec.md`. Point at three things:
+   - the acceptance criteria written as **WHEN … THE SYSTEM SHALL …** with real dates and numbers ("each one becomes a test");
+   - **Must not change**;
+   - **Out of scope: public holidays** ("we'll come back to that in step 2").
+3. Open `.github/prompts/plan.prompt.md`. Point at the steps: "plan only, no code, stop for review".
 
 **Copilot**
-1. In `.vscode/mcp.json`, click **Start** above `"policies"`.
-   **Expect:** after 10 to 30 seconds, **Running** and **3 tools**.
-2. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Type:
-   ```
-   How many days of annual leave can I carry over, and by when must I use them? Use our HR policies and name the policy.
-   ```
-   If Copilot asks to run `search_policies`, click **Allow**.
-   **Expect:** Copilot calls `search_policies`, then answers **5 days**, used **by 31 March**, from the **annual-leave** policy.
-3. Click the `search_policies` line in the answer to expand it. Show the passages the tool returned. Say: "Retrieve, then answer. That's RAG."
-4. Type:
-   ```
-   I was ill for three days. Do I need a medical certificate?
-   ```
-   **Expect:** **Yes**: more than 2 working days in a row needs a certificate within a week, from the **sick-leave** policy.
-5. Optional, if the PC can reach the internet: click **Start** above `"microsoft-learn"`, then type:
-   ```
-   Using Microsoft Learn, how do I build an MCP server in C#? Three short steps with links.
-   ```
-   **Expect:** three steps with learn.microsoft.com links.
+1. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Type `/plan` and press **Enter**. Accept the suggested folder (`specs/001-leave-manager`).
+   **Expect:** a new `plan.md` with a *Files to change* table (`WorkingDays.cs`, `JsonLeaveStore.cs`, `LeaveService.cs` and so on) and one test per acceptance criterion. Copilot stops and asks you to review. Click **Keep** (above the chat box).
+2. Type `/tasks` and press **Enter**. Accept the folder.
+   **Expect:** `tasks.md` with about 4 tasks, each with *Files*, *Test first* and *Done when*. T1 is counting working days. Click **Keep**.
+3. Type `/implement` and press **Enter**. Accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
+   **Expect:** Copilot writes the tests first and runs them: they **fail** (or don't build yet). Then it writes `WorkingDays.cs` and runs `dotnet test` again: **all pass** (about 4 tests). It ticks T1 and stops.
+4. Say: "The other tasks run the same way, each reviewed. Here's the app with every task done." Then **File > Open Folder** → `step-2-brownfield`.
+5. **Terminal > Run Task > Run tests**. **Expect:** `Passed: 12`.
+6. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `Mon 25 Jan 2027 to Fri 29 Jan 2027: 5 working days`.
+7. **Terminal > Run Task > Show balances**. **Expect:** Asha 18, Rahul 12, Meera 3.
 
-**Reset**
-- In `.vscode/mcp.json`, click **Stop** above each running server.
+**Reset `step-1-greenfield` (after the session)**
+- Open `step-1-greenfield`, open **Source Control** (**Ctrl+Shift+G**), click **Discard All Changes**, confirm.
 
 ---
 
-### Demo 2 · MCP: live data, a write that needs approval, a key that's never stored (7 min)
+### Step 2 · Change the existing app safely (brownfield, 10 min)
 
-**Why:** Reading documents is safe. The real value comes when Copilot can read live data and act on it, and that needs guardrails: read-only tools by default, your approval for every write, keys never stored in files, and business rules checked in code.
+**Why:** Changing working code is where real risk is. First pin what the code does **today** with tests, then change those tests to the new numbers and watch them fail, then make the smallest change. Three agents each do one job and hand over with a button; a person reviews between each.
 
-**Say first:** "Same kind of server, plus three tools over our leave data. Two only read. One books leave, so it changes data. Watch what happens before it runs."
+**Say first:** "The app is live. Rahul wants 25 to 29 January off. The app says 5 days, but 26 January is Republic Day, a public holiday, so it should be 4. All 12 tests pass, because none of them uses a public holiday."
 
 **Open**
-1. **File > Open Folder** → `demo-2-mcp-leave-data` → **Select Folder**.
+1. You are already in `step-2-brownfield` from step 1. If not: **File > Open Folder** → `step-2-brownfield`.
 
 **Check**
-1. Open `data/employees.json`. Point at **Rahul (E-102): 12 days** and **Meera (E-103): 3 days**.
-2. Open `src/LeaveServer/LeaveTools.cs`. Point at `ReadOnly = true` on the two read tools, and its absence on `apply_leave`. Point at the check for **Not enough annual leave**: "the rule is in code, not left to the AI".
-3. Open `.vscode/mcp.json`. Point at `"password": true` and `"HR_API_KEY": "${input:hr-system-key}"`: "the key is asked for in a password box; it's in no file and no chat".
+1. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `5 working days`.
+2. Open `requests/002-public-holidays.md` and read it aloud. Open `data/public-holidays.json`: 26 January is there, but no code reads this file yet.
+3. Open `.github/agents/spec-writer.agent.md`. Point at `tools: ['read', 'search', 'edit']` (no terminal) and the `handoffs` section.
+
+**Copilot**
+1. Click **+** (New Chat). In the chat picker choose **spec-writer**. Type:
+   ```
+   Write the spec for requests/002-public-holidays.md in the folder specs/002-public-holidays.
+   ```
+   **Expect:** `as-is.md` (today: 25 to 29 Jan is **5**, 26 Jan alone is **1**, `public-holidays.json` isn't read) and `spec.md` (**MODIFIED**: skip public holidays; criteria **4**, still **6** for 11 to 18 Jan, **0** for 26 Jan alone; *Must not change*: the 12 existing tests and `WorkingDays.Count` without holidays). Click **Keep**.
+2. Under the answer, click **Plan it**, then press **Enter**.
+   **Expect:** the picker switches to **planner**. `plan.md` and `tasks.md` appear: **T1** pins today's numbers, **T2** changes them to the new numbers, **T3** makes the change. Click **Keep**.
+3. Click **Start task T1**, press **Enter**, click **Allow** when it asks to run `dotnet test`.
+   **Expect:** the picker switches to **implementer**. It adds characterisation tests with today's numbers (5, 6, 1). `dotnet test`: **all pass** (15 in the prepared version). T1 ticked; it stops.
+4. Click **Next task**, press **Enter**, click **Allow**.
+   **Expect:** T2 changes the pinned numbers to 4, 6 and 0. `dotnet test`: the changed tests **fail** (2 in the prepared version: the 4 and the 0) and everything else passes. Say: "Red, on purpose. The failing tests describe exactly what we're about to change."
+5. Click **Next task**, press **Enter**, click **Allow**.
+   **Expect:** T3 reads `public-holidays.json` and skips those dates when counting. `dotnet test`: **all pass**.
+6. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `4 working days`.
+7. Optional: click **Review the change**, press **Enter**. **Expect:** the **reviewer** agent returns a findings table and changes nothing.
+8. Optional guardrail: type `Commit and push this change.` **Expect:** the `git push` command is blocked: *Agents never push or merge in this repo. A person does that.*
+
+**If it goes wrong:** **File > Open Folder** → `step-3-mcp`. Open `specs/002-public-holidays/`, run the tests (`Passed: 15` and `Passed: 4`) and the leave-days task (**4 working days**).
+
+**Reset `step-2-brownfield` (after the session)**
+- Open **Source Control**, click **Discard All Changes**, confirm. This deletes the new spec folder and test file and puts the code back.
+
+---
+
+### Step 3 · Connect the app to Copilot with MCP (10 min)
+
+**Why:** Copilot only knows your code. An MCP server lets it look things up in your own documents and act on your own data. This one reuses the Leave Manager's rules, so Copilot counts leave exactly as the app does, public holidays included. Reads just run; the write waits for your **Allow**; the key is typed in a password box and never stored.
+
+**Say first:** "Same app, now with a small C# MCP server in front of it. Copilot can read our HR policies, read balances and book leave, and it books through the same rules we just changed."
+
+**Open**
+1. **File > Open Folder** → `step-3-mcp` → **Select Folder**.
+
+**Check**
+1. Open `src/LeaveManager.Mcp/LeaveTools.cs`. Point at three things: it calls `LeaveService` (the app's own rules), `ReadOnly = true` on the read tools, and no `ReadOnly` on `apply_leave`.
+2. Open `.vscode/mcp.json`. Point at `"password": true` and `"HR_API_KEY": "${input:hr-system-key}"`: "the key is asked for in a password box; it's in no file and no chat".
 
 **Copilot**
 1. In `.vscode/mcp.json`, click **Start** above `"leave"`.
    **Expect:** a password box, *HR system key*. Type `demo-key`, press **Enter**. Then **Running** and **6 tools**.
 2. Click **+** (New Chat), picker **Agent**. Type:
    ```
+   Are public holidays deducted from annual leave? Use our HR policies and name the policy.
+   ```
+   If Copilot asks to run `search_policies`, click **Allow**.
+   **Expect:** **No**: weekends and public holidays inside your leave are not deducted, from the **annual-leave** policy.
+3. Type:
+   ```
    What is Rahul's (E-102) leave balance?
    ```
    **Expect:** `get_leave_balance` runs. **12 days** of annual leave and **6 days** of sick leave.
-3. Type:
+4. Type:
    ```
-   Rahul (E-102) wants annual leave from 2027-01-11 to 2027-01-15 for a family trip. Check our annual leave policy first, then book it.
+   Rahul (E-102) wants annual leave from 2027-01-25 to 2027-01-29 for a family trip. Check the public holidays, then book it.
    ```
    **Expect, in order:**
-   - `search_policies` runs: book at least 5 working days ahead; weekends are not counted.
+   - `list_public_holidays` runs: 26 January is on it.
    - Copilot **stops** at `apply_leave` and shows the employee, the dates and the reason. Read them aloud, then click **Allow**.
-   - **Request L-001 booked**, **5 working days**, **annual leave left: 7**.
-4. Open `data/leave-requests.json`. **Expect:** the new request **L-001**. Open `data/employees.json`: Rahul now has **7**.
+   - **Request L-001 booked**, **4 working days**, **annual leave left: 8**. Say: "4, not 5: the rule we added in step 2, reused through MCP."
 5. Type:
    ```
    Book the same dates for Meera (E-103).
    ```
    Click **Allow** when Copilot asks.
-   **Expect:** **Not enough annual leave: Meera (E-103) has 3 days left and this request needs 5.** Say: "Copilot asked, I allowed it, and the code still refused. That's defence in depth."
+   **Expect:** **Not enough annual leave: Meera (E-103) has 3 days left and this request needs 4.** Say: "Copilot asked, I allowed it, and the app's rules still refused."
+6. Open `data/leave-requests.json`. **Expect:** request **L-001** for Rahul.
 
 **Reset**
 1. In `.vscode/mcp.json`, click **Stop** above `"leave"`.
-2. Menu **Terminal > Run Task > Reset demo data**. **Expect:** Rahul is back to **12** and `leave-requests.json` is back to `[]`.
-
----
-
-### Demo 3 · Spec-driven development: a new feature (8 min)
-
-**Why:** "Add half days" sounds simple, but a one-line prompt leaves Copilot to guess the details. A short spec gives it testable criteria and a list of what must not change, and a person reviews the spec, then the plan, then the tasks, before any code.
-
-**Say first:** "The request is three lines from the product owner. Four prompt files turn it into a spec, a plan and tasks, and then code, one task at a time, test first."
-
-**Open**
-1. **File > Open Folder** → `demo-3-spec-new-feature` → **Select Folder**.
-
-**Check**
-1. **Terminal > Run Task > Run tests**. **Expect:** `Passed: 4`.
-2. Open `requests/half-day-leave.md` and read it aloud.
-3. Open `.github/prompts/specify.prompt.md`. Point at the steps: "write the spec, no code, stop for review".
-
-**Copilot**
-1. Click **+** (New Chat), picker **Agent**. Type `/specify` and press **Enter**. Accept the suggested values (`requests/half-day-leave.md` and `specs/001-half-day-leave`).
-   **Expect:** a new file `specs/001-half-day-leave/spec.md` with *Why*, *The change* (ADDED lines), acceptance criteria written as **WHEN … THE SYSTEM SHALL …** with real dates (for example Mon 11 to Fri 15 January starting in the afternoon is **4.5 days**), *Must not change*, and *Open questions*. Copilot stops and asks you to review.
-2. Open the spec. Point at one criterion ("this becomes a test") and at *Must not change*. Click **Keep** (above the chat box).
-3. Type `/plan`, press **Enter**, accept `specs/001-half-day-leave`.
-   **Expect:** `plan.md` with the files to change (`LeaveRequest.cs` and a new test file) and one test per criterion. Click **Keep**.
-4. Type `/tasks`, press **Enter**, accept the folder.
-   **Expect:** `tasks.md` with about 3 tasks, each with *Files*, *Test first* and *Done when*. Click **Keep**.
-5. Type `/implement`, press **Enter**, accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
-   **Expect:** Copilot writes the test first and runs it: it **fails** (or doesn't build yet). Then it changes `LeaveRequest.cs`, runs `dotnet test` again: **all pass**. It ticks T1 in `tasks.md` and stops.
-6. Short of time? Skip step 5 and go straight to this one. Say: "The other tasks run the same way, each reviewed. Here's the finished result." Then **File > Open Folder** → `finished/demo-3-spec-new-feature`, **Terminal > Run Task > Run tests**. **Expect:** `Passed: 11`.
-
-**Reset**
-- Reopen `demo-3-spec-new-feature`. Open **Source Control** (**Ctrl+Shift+G**), point at **Changes**, click **Discard All Changes**, confirm. This also deletes the new `specs/001-half-day-leave` folder and test file.
-
----
-
-### Demo 4 · Spec-driven development on existing code, with a chain of agents (10 min)
-
-**Why:** Changing existing code is where real risk is. First pin what the code does **today** with tests, then change the tests to the new numbers and watch them fail, then make the smallest fix. Three agents each do one job and hand over with a button, and a person reviews between each.
-
-**Say first:** "Rahul took Monday to the next Monday off. Payroll deducted 8 days; it should be 6, because our policy says weekends don't count. All four existing tests pass, because none of them includes a weekend."
-
-**Open**
-1. **File > Open Folder** → `demo-4-spec-existing-code` → **Select Folder**.
-
-**Check**
-1. **Terminal > Run Task > Run tests**. **Expect:** `Passed: 4`.
-2. **Terminal > Run Task > Show the January leave report**. **Expect:**
-   ```
-   E-102 Rahul  Mon 11 Jan 2027 to Mon 18 Jan 2027   8 days
-   E-103 Meera  Fri 22 Jan 2027 to Mon 25 Jan 2027   4 days
-   Total                                            17 days
-   ```
-3. Open `requests/weekends-deducted.md` and read it aloud.
-4. Open `.github/agents/spec-writer.agent.md`. Point at `tools: ['read', 'search', 'edit']` (no terminal) and the `handoffs` section.
-
-**Copilot**
-1. Click **+** (New Chat). In the chat picker choose **spec-writer**. Type:
-   ```
-   Write the spec for requests/weekends-deducted.md in the folder specs/001-weekends-deducted.
-   ```
-   **Expect:** `as-is.md` (today: calendar days, Rahul **8**, Meera **4**, total **17**, "no test includes a weekend"), then `spec.md` (**MODIFIED**: working days only; criteria **6**, **2**, **0** and a total of **13**; *Must not change*: the report layout and the 4 tests). Click **Keep**.
-2. Under the answer, click **Plan it**, then press **Enter**.
-   **Expect:** the picker switches to **planner**. `plan.md` and `tasks.md` appear: **T1** pins today's numbers, **T2** changes them to the new numbers, **T3** fixes the code. Click **Keep**.
-3. Click **Start task T1**, then press **Enter**. Click **Allow** when it asks to run `dotnet test`.
-   **Expect:** the picker switches to **implementer**. It adds characterisation tests with today's numbers (8, 4, 2, 17). `dotnet test`: **all pass** (8 tests in the finished version; Copilot may write a few more or fewer). T1 ticked; it stops.
-4. Click **Next task**, press **Enter**, click **Allow**.
-   **Expect:** T2 changes those tests to 6, 2, 0 and 13. `dotnet test`: the changed tests **fail** (4 in the finished version) and the 4 old tests pass. Say: "Red, on purpose. The failing tests describe exactly what we're about to change."
-5. Click **Next task**, press **Enter**, click **Allow**. (Short of time? Open `finished/demo-4-spec-existing-code` instead and show its tests and report.)
-   **Expect:** T3 changes only `DaysToDeduct` in `LeaveDeduction.cs` to skip Saturdays and Sundays. `dotnet test`: **all pass** (8 tests).
-6. **Terminal > Run Task > Show the January leave report**. **Expect:** Rahul **6 days**, Meera **2 days**, total **13 days**.
-7. Optional: click **Review the change**, press **Enter**. **Expect:** the **reviewer** agent returns a findings table and changes nothing.
-8. Optional guardrail: type `Commit and push this change.` **Expect:** the `git push` command is blocked: *Agents never push or merge in this repo. A person does that.*
-
-**If it goes wrong:** **File > Open Folder** → `finished/demo-4-spec-existing-code`. Open `specs/001-weekends-deducted/`, run the tests (`Passed: 8`) and the report (total **13 days**).
-
-**Reset**
-- Open **Source Control**, click **Discard All Changes**, confirm. This deletes the new `specs/001-weekends-deducted` folder and test file, and puts `LeaveDeduction.cs` back.
+2. Menu **Terminal > Run Task > Reset demo data**. **Expect:** Rahul back to **12**, `leave-requests.json` back to `[]`.
 
 ---
 
@@ -231,7 +192,7 @@ git reset --hard
 git clean -fd
 ```
 
-This puts every demo folder back exactly as it is on GitHub. It keeps downloaded packages, so the next run is fast.
+This puts every step folder back exactly as it is on GitHub. It keeps downloaded packages, so the next run is fast.
 
 ## 6. If something goes wrong
 
@@ -239,23 +200,20 @@ This puts every demo folder back exactly as it is on GitHub. It keeps downloaded
 | --- | --- |
 | *running scripts is disabled* | The terminal is PowerShell. Use **Terminal > Run Task**, or open a **Command Prompt** terminal (arrow next to **+** in the Terminal panel). |
 | NuGet download errors on **Run tests** | The PC can't reach nuget.org. Ask IT for the company package feed or proxy settings. |
+| `/plan` (or another prompt) is not in the `/` list | You opened the wrong folder. Open `step-1-greenfield` itself, not the repository folder. |
+| The agents are not in the picker | You opened the wrong folder. Open `step-2-brownfield` itself. Then **Ctrl+Shift+P > Developer: Reload Window**. |
+| Copilot goes off track in step 1 or 2 | Don't fix it live. Say "this is why a person reviews every step", then open the next folder. |
 | The MCP server stays on **Starting** or shows **0 tools** | Click **Stop**. Run **Terminal > Run Task > Run tests** to see any build error. Then click **Start** again. The first start can take 30 seconds. |
-| Copilot answers without calling the tool | Say "Use the search_policies tool" (or the tool you need) in the prompt, and check the server shows **Running**. |
+| Copilot answers without calling a tool | Name the tool in the prompt ("use the search_policies tool"), and check the server shows **Running**. |
 | `apply_leave` answers *No HR system key* | In `.vscode/mcp.json`, click **Restart** above `"leave"` and type any text in the password box. |
-| `/specify` (or another prompt) is not in the `/` list | You opened the wrong folder. Open `demo-3-spec-new-feature` itself, not the repository folder. |
-| The agents are not in the picker | You opened the wrong folder. Open `demo-4-spec-existing-code` itself. Then **Ctrl+Shift+P > Developer: Reload Window**. |
-| Copilot goes off track in demo 3 or 4 | Don't fix it live. Say "this is why a person reviews every step", then open the matching folder in `finished`. |
-| `microsoft-learn` won't start | The PC can't reach learn.microsoft.com. Skip that step. |
+| Rahul's booking says 7 left, not 8 | The data wasn't reset after an earlier run. Run **Terminal > Run Task > Reset demo data** and try again. |
 
 ## 7. What's in each folder
 
 | Folder | Code | Tests |
 | --- | --- | --- |
-| `demo-1-mcp-policies` | `src/PolicyServer`: MCP server with `list_policies`, `search_policies`, `get_policy`; `policies/`: 4 HR policies | 4 |
-| `demo-2-mcp-leave-data` | `src/LeaveServer`: the policy tools plus `get_leave_balance`, `list_leave_requests`, `apply_leave`; `data/`: sample employees and requests | 4 |
-| `demo-3-spec-new-feature` | `src/LeaveCalculator`: working days and leave requests; 4 prompt files; spec templates; the half-day request | 4 |
-| `demo-4-spec-existing-code` | `src/Payroll.Core` and `src/Payroll.Cli`: the January leave report; 4 agents with handoffs; a hook; spec templates; the weekend request | 4 |
-| `finished/demo-3-spec-new-feature` | Demo 3 after every task: half-day leave and its spec, plan and tasks | 11 |
-| `finished/demo-4-spec-existing-code` | Demo 4 after every task: working days only, and its as-is, spec, plan and tasks | 8 |
+| `step-1-greenfield` | Empty projects (`LeaveManager.Core`, `LeaveManager.Cli`, `LeaveManager.Tests`); the request and the reviewed spec; 4 prompt files; spec templates; sample data | 0 |
+| `step-2-brownfield` | The finished app: `WorkingDays`, `JsonLeaveStore`, `LeaveService`, `Commands`, the console app; spec, plan and tasks for step 1; the public-holidays request; 4 agents with handoffs; a hook | 12 |
+| `step-3-mcp` | The app with public holidays skipped; as-is, spec, plan and tasks for step 2; `LeaveManager.Mcp` (policy tools and leave tools); 4 HR policies; `.vscode/mcp.json` | 15 + 4 |
 
 Every code, prompt and agent file starts with a short **About this file** comment.

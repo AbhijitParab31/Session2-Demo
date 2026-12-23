@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <!-- About this file: the payroll rules for leave, a small class library used by the report and the tests. -->
-  <ItemGroup>
-    <InternalsVisibleTo Include="Payroll.Tests" />
-  </ItemGroup>
-</Project>

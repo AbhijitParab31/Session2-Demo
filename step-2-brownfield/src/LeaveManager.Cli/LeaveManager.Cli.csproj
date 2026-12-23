@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- About this file: the Leave Manager console app, so everyone can see the numbers. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeaveManager.Core\LeaveManager.Core.csproj" />
+  </ItemGroup>
+</Project>
