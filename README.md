@@ -158,24 +158,19 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
    **Expect:** **No**: weekends and public holidays inside your leave are not deducted, from the **annual-leave** policy.
 3. Type:
    ```
-   What is Rahul's (E-102) leave balance?
-   ```
-   **Expect:** `get_leave_balance` runs. **12 days** of annual leave and **6 days** of sick leave.
-4. Type:
-   ```
    Rahul (E-102) wants annual leave from 2027-01-25 to 2027-01-29 for a family trip. Check the public holidays, then book it.
    ```
    **Expect, in order:**
    - `list_public_holidays` runs: 26 January is on it.
    - Copilot **stops** at `apply_leave` and shows the employee, the dates and the reason. Read them aloud, then click **Allow**.
    - **Request L-001 booked**, **4 working days**, **annual leave left: 8**. Say: "4, not 5: the rule we added in step 2, reused through MCP."
-5. Type:
+4. Type:
    ```
    Book the same dates for Meera (E-103).
    ```
    Click **Allow** when Copilot asks.
    **Expect:** **Not enough annual leave: Meera (E-103) has 3 days left and this request needs 4.** Say: "Copilot asked, I allowed it, and the app's rules still refused."
-6. Open `data/leave-requests.json`. **Expect:** request **L-001** for Rahul.
+5. Open `data/leave-requests.json`. **Expect:** request **L-001** for Rahul.
 
 **Reset**
 1. In `.vscode/mcp.json`, click **Stop** above `"leave"`.
