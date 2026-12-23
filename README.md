@@ -51,6 +51,7 @@ The rest of the 60 minutes is slides: what spec-driven development and MCP are, 
 Do these on the PC and network you will present from:
 
 1. Open `step-1-greenfield`. In Copilot Chat set the picker to **Agent**, type `/` and check that **plan**, **tasks** and **implement** are in the list. Press **Esc**.
+   Then do the **hook moment** below once (section 4, "Before step 1") and check that the push is **blocked**. If it isn't, see "The hook didn't block the push" in Troubleshooting.
 2. Open `step-2-brownfield`. In Copilot Chat open the agent picker and check that **spec-writer**, **planner**, **implementer** and **reviewer** are listed.
 3. Open `step-3-mcp`. Open `.vscode/mcp.json`, click **Start** above `"leave"`, type `demo-key` in the password box and press **Enter**. Wait for **Running** and **6 tools** (the first start builds the server: up to 30 seconds). Click **Stop**.
 4. In Copilot Chat, choose the model you will use for the session and keep it for all three steps.
@@ -60,6 +61,30 @@ Do these on the PC and network you will present from:
 ## 4. Running the demo
 
 Each step follows the same pattern: **Open** the folder, **Check** the starting point, run the **Copilot** steps, then **Reset**. Copilot's wording changes from run to run; the **facts and numbers** in each *Expect* line are what matter.
+
+### Before step 1 · The hook moment (2 min)
+
+**Why:** An instruction such as "never push" only *asks* Copilot. A hook *makes sure*: VS Code runs a small check before every tool Copilot uses, and the check can say no. Copilot can't skip it.
+
+**Say first:** "Last time I promised to show a hook. Every folder has one: `.github/hooks/safety.json`. Before Copilot runs anything in the terminal, this check looks at the command. If it is a `git push` or `git merge`, the answer is no."
+
+**Open**
+1. **File > Open Folder** → `step-1-greenfield` → **Select Folder**.
+2. Open `.github/hooks/safety.json`. Point at three things:
+   - `preToolUse`: "run this check **before** every tool";
+   - `powershell`: "the check for Windows; `bash` is the same check for Mac and Linux";
+   - `permissionDecision: deny` and the reason: "what Copilot gets back when the answer is no".
+
+**Copilot**
+1. In Copilot Chat click **+** (new chat) and set the picker to **Agent**.
+2. Type and press **Enter**:
+   ```
+   Run git push --dry-run in the terminal.
+   ```
+   **Expect:** the terminal step is **blocked by the hook**, with the reason *Agents never push or merge in this repo. A person does that.* Nothing runs.
+3. **If Copilot asks you to Allow the command instead, click Skip** (or Cancel). Even if it ran, `--dry-run` changes nothing. Then show the file again and explain what would have happened.
+
+**Reset:** nothing to reset.
 
 ### Step 1 · Build the Leave Manager from a spec (greenfield, 10 min)
 
@@ -201,13 +226,14 @@ This puts every step folder back exactly as it is on GitHub. It keeps downloaded
 | The MCP server stays on **Starting** or shows **0 tools** | Click **Stop**. Run **Terminal > Run Task > Run tests** to see any build error. Then click **Start** again. The first start can take 30 seconds. |
 | Copilot answers without calling a tool | Name the tool in the prompt ("use the search_policies tool"), and check the server shows **Running**. |
 | `apply_leave` answers *No HR system key* | In `.vscode/mcp.json`, click **Restart** above `"leave"` and type any text in the password box. |
+| The hook didn't block the push | 1. Check you opened `step-1-greenfield` itself and clicked **Yes** to trust it (hooks only run in trusted folders). 2. **File > Preferences > Settings**, search `chat.useHooks` and make sure it is ticked. 3. In Copilot Chat check the **Session Target** picker shows **Copilot**, not Local. 4. **Ctrl+Shift+P > Developer: Reload Window** and try again. Hooks are a preview feature: if it still doesn't block, show `safety.json` and explain it. |
 | Rahul's booking says 7 left, not 8 | The data wasn't reset after an earlier run. Run **Terminal > Run Task > Reset demo data** and try again. |
 
 ## 7. What's in each folder
 
 | Folder | Code | Tests |
 | --- | --- | --- |
-| `step-1-greenfield` | Empty projects (`LeaveManager.Core`, `LeaveManager.Cli`, `LeaveManager.Tests`); the request and the reviewed spec; 4 prompt files; spec templates; sample data | 0 |
+| `step-1-greenfield` | Empty projects (`LeaveManager.Core`, `LeaveManager.Cli`, `LeaveManager.Tests`); the request and the reviewed spec; 4 prompt files; a hook; spec templates; sample data | 0 |
 | `step-2-brownfield` | The finished app: `WorkingDays`, `JsonLeaveStore`, `LeaveService`, `Commands`, the console app; spec, plan and tasks for step 1; the public-holidays request; 4 agents with handoffs; a hook | 12 |
 | `step-3-mcp` | The app with public holidays skipped; as-is, spec, plan and tasks for step 2; `LeaveManager.Mcp` (policy tools and leave tools); 4 HR policies; `.vscode/mcp.json` | 15 + 4 |
 
