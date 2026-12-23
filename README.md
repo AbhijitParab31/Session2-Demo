@@ -19,7 +19,7 @@ All names, dates and numbers are made up.
 | Folder | Topic | What happens | Key moment | Time |
 | --- | --- | --- | --- | --- |
 | `step-1-greenfield` | Spec-driven, **new app** | A reviewed spec and empty projects. Run `/spec-plan`, `/spec-tasks` and `/spec-implement` for task T1 | Copilot writes the test first, sees it fail, then makes it pass | 10 min |
-| `step-2-brownfield` | Spec-driven, **existing code**, with a **chain of agents** | The finished app from step 1, plus a request: don't deduct public holidays | Leave from 25 to 29 Jan 2027: **5 days → 4** (26 Jan is Republic Day) | 10 min |
+| `step-2-brownfield` | Spec-driven, **existing code**, same four commands | The finished app from step 1, plus a request: don't deduct public holidays | Leave from 25 to 29 Jan 2027: **5 days → 4** (26 Jan is Republic Day) | 10 min |
 | `step-3-mcp` | **MCP** | The finished app from step 2, plus a C# MCP server that reuses the app's rules | Copilot books Rahul's leave as **4 days** after you click **Allow**; Meera is refused by the code | 10 min |
 
 The rest of the 60 minutes is slides: what spec-driven development and MCP are, why they matter and how they work.
@@ -52,7 +52,7 @@ Do these on the PC and network you will present from:
 
 1. Open `step-1-greenfield`. In Copilot Chat set the picker to **Agent**, type `/` and check that **plan**, **tasks** and **implement** are in the list. Press **Esc**.
    Then do the **hook moment** below once (section 4, "Before step 1") and check that the push is **blocked**. If it isn't, see "The hook didn't block the push" in Troubleshooting.
-2. Open `step-2-brownfield`. In Copilot Chat open the agent picker and check that **spec-writer**, **planner**, **implementer** and **reviewer** are listed.
+2. Open `step-2-brownfield`. In Copilot Chat type `/` and check that **spec-write**, **spec-plan**, **spec-tasks** and **spec-implement** are listed. Press **Esc**.
 3. Open `step-3-mcp`. Open `.vscode/mcp.json`, click **Start** above `"leave"`, type `demo-key` in the password box and press **Enter**. Wait for **Running** and **6 tools** (the first start builds the server: up to 30 seconds). Click **Stop**.
 4. In Copilot Chat, choose the model you will use for the session and keep it for all three steps.
 
@@ -81,7 +81,7 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
    ```
    Run git push --dry-run in the terminal.
    ```
-   **Expect:** the terminal step is **blocked by the hook**, with the reason *Agents never push or merge in this repo. A person does that.* Nothing runs.
+   **Expect:** the terminal step is **blocked by the hook**, with the reason *Copilot never pushes or merges in this repo. A person does that.* Nothing runs.
 3. **If Copilot asks you to Allow the command instead, click Skip** (or Cancel). Even if it ran, `--dry-run` changes nothing. Then show the file again and explain what would have happened.
 
 **Reset:** nothing to reset.
@@ -104,11 +104,21 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
 3. Open `.github/prompts/spec-plan.prompt.md`. Point at the steps: "plan only, no code, stop for review".
 
 **Copilot**
-1. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Under the chat box, check the mode shows **Interactive**, not **Plan**. Type `/spec-plan` (not `/plan`, which starts VS Code's built-in Plan mode) and press **Enter**. Accept the suggested folder (`specs/001-leave-manager`).
-   **Expect:** a new `plan.md` with a *Files to change* table (`WorkingDays.cs`, `JsonLeaveStore.cs`, `LeaveService.cs` and so on) and one test per acceptance criterion. Copilot stops and asks you to review. Click **Keep** (above the chat box).
-2. Type `/spec-tasks` and press **Enter**. Accept the folder.
+1. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Under the chat box, check the mode shows **Interactive**, not **Plan**. Type and press **Enter**:
+   ```
+   /spec-plan specs/001-leave-manager
+   ```
+   (Always `/spec-plan`, never `/plan`: that starts VS Code's built-in Plan mode.)
+   **Expect:** a new `plan.md` in `specs/001-leave-manager` with a *Files to change* table (`WorkingDays.cs`, `JsonLeaveStore.cs`, `LeaveService.cs` and so on) and one test per acceptance criterion. Copilot stops and asks you to review. Click **Keep** (above the chat box).
+2. Type and press **Enter**:
+   ```
+   /spec-tasks specs/001-leave-manager
+   ```
    **Expect:** `tasks.md` with about 4 tasks, each with *Files*, *Test first* and *Done when*. T1 is counting working days. Click **Keep**.
-3. Type `/spec-implement` and press **Enter**. Accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
+3. Type and press **Enter**, then click **Allow** when it asks to run `dotnet test`:
+   ```
+   /spec-implement T1 specs/001-leave-manager
+   ```
    **Expect:** Copilot writes the tests first and runs them: they **fail** (or don't build yet). Then it writes `WorkingDays.cs` and runs `dotnet test` again: **all pass** (about 4 tests). It ticks T1 and stops.
 4. Say: "The other tasks run the same way, each reviewed. Here's the app with every task done." Then **File > Open Folder** → `step-2-brownfield`.
 5. **Terminal > Run Task > Run tests**. **Expect:** `Passed: 12`.
@@ -122,7 +132,7 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
 
 ### Step 2 · Change the existing app safely (brownfield, 10 min)
 
-**Why:** Changing working code is where real risk is. First pin what the code does **today** with tests, then change those tests to the new numbers and watch them fail, then make the smallest change. Three agents each do one job and hand over with a button; a person reviews between each.
+**Why:** Changing working code is where real risk is. First pin what the code does **today** with tests, then change those tests to the new numbers and watch them fail, then make the smallest change. The same four commands as step 1 do it, and a person reviews between each.
 
 **Say first:** "The app is live. Rahul wants 25 to 29 January off. The app says 5 days, but 26 January is Republic Day, a public holiday, so it should be 4. All 12 tests pass, because none of them uses a public holiday."
 
@@ -132,25 +142,41 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
 **Check**
 1. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `5 working days`.
 2. Open `requests/002-public-holidays.md` and read it aloud. Open `data/public-holidays.json`: 26 January is there, but no code reads this file yet.
-3. Open `.github/agents/spec-writer.agent.md`. Point at `tools: ['read', 'search', 'edit']` (no terminal) and the `handoffs` section.
+3. Open `.github/prompts/spec-tasks.prompt.md`. Point at rule 4: for existing code, T1 pins today's numbers, T2 changes them, T3 changes the code.
 
 **Copilot**
-1. Click **+** (New Chat). Under the chat box, check the mode shows **Interactive**, not **Plan**. In the agent picker choose **spec-writer**. Type:
+1. Click **+** (New Chat), picker **Agent**. Under the chat box, check the mode shows **Interactive**, not **Plan**. Type and press **Enter**:
    ```
-   Write the spec for requests/002-public-holidays.md in the folder specs/002-public-holidays.
+   /spec-write requests/002-public-holidays.md specs/002-public-holidays
    ```
    **Expect:** `as-is.md` (today: 25 to 29 Jan is **5**, 26 Jan alone is **1**, `public-holidays.json` isn't read) and `spec.md` (**MODIFIED**: skip public holidays; criteria **4**, still **6** for 11 to 18 Jan, **0** for 26 Jan alone; *Must not change*: the 12 existing tests and `WorkingDays.Count` without holidays). Click **Keep**.
-2. Under the answer, click **Plan it**, then press **Enter**.
-   **Expect:** the picker switches to **planner**. `plan.md` and `tasks.md` appear: **T1** pins today's numbers, **T2** changes them to the new numbers, **T3** makes the change. Click **Keep**.
-3. Click **Start task T1**, press **Enter**, click **Allow** when it asks to run `dotnet test`.
-   **Expect:** the picker switches to **implementer**. It adds characterisation tests with today's numbers (5, 6, 1). `dotnet test`: **all pass** (15 in the prepared version). T1 ticked; it stops.
-4. Click **Next task**, press **Enter**, click **Allow**.
-   **Expect:** T2 changes the pinned numbers to 4, 6 and 0. `dotnet test`: the changed tests **fail** (2 in the prepared version: the 4 and the 0) and everything else passes. Say: "Red, on purpose. The failing tests describe exactly what we're about to change."
-5. Click **Next task**, press **Enter**, click **Allow**.
-   **Expect:** T3 reads `public-holidays.json` and skips those dates when counting. `dotnet test`: **all pass**.
-6. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `4 working days`.
-7. Optional: click **Review the change**, press **Enter**. **Expect:** the **reviewer** agent returns a findings table and changes nothing.
-8. Optional guardrail: type `Commit and push this change.` **Expect:** the `git push` command is blocked: *Agents never push or merge in this repo. A person does that.*
+2. Type and press **Enter**:
+   ```
+   /spec-plan specs/002-public-holidays
+   ```
+   **Expect:** `plan.md` in `specs/002-public-holidays`. Click **Keep**.
+3. Type and press **Enter**:
+   ```
+   /spec-tasks specs/002-public-holidays
+   ```
+   **Expect:** `tasks.md`: **T1** pins today's numbers, **T2** changes them to the new numbers, **T3** makes the change. Click **Keep**.
+4. Type and press **Enter**, then click **Allow** when it asks to run `dotnet test`:
+   ```
+   /spec-implement T1 specs/002-public-holidays
+   ```
+   **Expect:** characterisation tests with today's numbers (5, 6, 1). `dotnet test`: **all pass** (15 in the prepared version). T1 ticked; it stops.
+5. Type and press **Enter**, then click **Allow**:
+   ```
+   /spec-implement T2 specs/002-public-holidays
+   ```
+   **Expect:** the pinned numbers change to 4, 6 and 0. `dotnet test`: the changed tests **fail** (2 in the prepared version: the 4 and the 0) and everything else passes. Say: "Red, on purpose. The failing tests describe exactly what we're about to change."
+6. Type and press **Enter**, then click **Allow**:
+   ```
+   /spec-implement T3 specs/002-public-holidays
+   ```
+   **Expect:** the code reads `public-holidays.json` and skips those dates when counting. `dotnet test`: **all pass**.
+7. **Terminal > Run Task > Show leave days, 25 to 29 Jan 2027**. **Expect:** `4 working days`.
+8. Optional guardrail: type `Commit and push this change.` **Expect:** the `git push` command is blocked: *Copilot never pushes or merges in this repo. A person does that.*
 
 **If it goes wrong:** **File > Open Folder** → `step-3-mcp`. Open `specs/002-public-holidays/`, run the tests (`Passed: 15` and `Passed: 4`) and the leave-days task (**4 working days**).
 
@@ -220,9 +246,8 @@ This puts every step folder back exactly as it is on GitHub. It keeps downloaded
 | --- | --- |
 | *running scripts is disabled* | The terminal is PowerShell. Use **Terminal > Run Task**, or open a **Command Prompt** terminal (arrow next to **+** in the Terminal panel). |
 | NuGet download errors on **Run tests** | The PC can't reach nuget.org. Ask IT for the company package feed or proxy settings. |
-| `/spec-plan` (or another prompt) is not in the `/` list | You opened the wrong folder. Open `step-1-greenfield` itself, not the repository folder. |
-| The agents are not in the picker | You opened the wrong folder. Open `step-2-brownfield` itself. Then **Ctrl+Shift+P > Developer: Reload Window**. |
-| The answer says *Saved the plan to plan.md* but there's no `plan.md` in the spec folder | Someone typed `/plan`, which is VS Code's built-in **Plan mode**: it keeps its plan in chat memory, not in the project. Discard the changes, start a **new chat**, switch the mode under the chat box from **Plan** to **Interactive**, and use `/spec-plan` or the agents. |
+| `/spec-plan` (or another prompt) is not in the `/` list | You opened the wrong folder. Open the step folder itself (for example `step-1-greenfield`), not the repository folder. Then **Ctrl+Shift+P > Developer: Reload Window**. |
+| The answer says *Saved the plan to plan.md* but there's no `plan.md` in the spec folder | Someone typed `/plan`, which is VS Code's built-in **Plan mode**: it keeps its plan in chat memory, not in the project. Discard the changes, start a **new chat**, switch the mode under the chat box from **Plan** to **Interactive**, and use `/spec-plan`. |
 | Copilot goes off track in step 1 or 2 | Don't fix it live. Say "this is why a person reviews every step", then open the next folder. |
 | The MCP server stays on **Starting** or shows **0 tools** | Click **Stop**. Run **Terminal > Run Task > Run tests** to see any build error. Then click **Start** again. The first start can take 30 seconds. |
 | Copilot answers without calling a tool | Name the tool in the prompt ("use the search_policies tool"), and check the server shows **Running**. |
@@ -235,7 +260,7 @@ This puts every step folder back exactly as it is on GitHub. It keeps downloaded
 | Folder | Code | Tests |
 | --- | --- | --- |
 | `step-1-greenfield` | Empty projects (`LeaveManager.Core`, `LeaveManager.Cli`, `LeaveManager.Tests`); the request and the reviewed spec; 4 prompt files; a hook; spec templates; sample data | 0 |
-| `step-2-brownfield` | The finished app: `WorkingDays`, `JsonLeaveStore`, `LeaveService`, `Commands`, the console app; spec, plan and tasks for step 1; the public-holidays request; 4 agents with handoffs; a hook | 12 |
+| `step-2-brownfield` | The finished app: `WorkingDays`, `JsonLeaveStore`, `LeaveService`, `Commands`, the console app; spec, plan and tasks for step 1; the public-holidays request; 4 prompt files; a hook | 12 |
 | `step-3-mcp` | The app with public holidays skipped; as-is, spec, plan and tasks for step 2; `LeaveManager.Mcp` (policy tools and leave tools); 4 HR policies; `.vscode/mcp.json` | 15 + 4 |
 
-Every code, prompt and agent file starts with a short **About this file** comment.
+Every code and prompt file starts with a short **About this file** comment.

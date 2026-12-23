@@ -1,4 +1,4 @@
-<!-- About this file: written by the spec-writer agent from requests/002-public-holidays.md, then reviewed by a person. -->
+<!-- About this file: written with /spec-write from requests/002-public-holidays.md, then reviewed by a person. -->
 # As-is: public holidays
 
 ## What the code does today

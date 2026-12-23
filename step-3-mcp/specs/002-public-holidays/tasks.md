@@ -1,4 +1,4 @@
-<!-- About this file: written by the planner agent. The implementer agent ticked each task when it was done. -->
+<!-- About this file: written with /spec-tasks. Each task was done with /spec-implement and ticked. -->
 # Tasks: don't deduct public holidays
 
 - [x] T1 Characterisation tests: pin what the code does today

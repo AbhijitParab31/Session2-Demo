@@ -1,4 +1,4 @@
-<!-- About this file: a change request to EXISTING behaviour (brownfield). The spec-writer agent turns it into as-is.md and spec.md. -->
+<!-- About this file: a change request to EXISTING behaviour (brownfield). /spec-write turns it into as-is.md and spec.md. -->
 # Request: don't deduct public holidays
 
 HR now publishes the year's public holidays in `data/public-holidays.json`.

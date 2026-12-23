@@ -1,4 +1,4 @@
-<!-- About this file: written by the spec-writer agent, then reviewed by a person. -->
+<!-- About this file: written with /spec-write, then reviewed by a person. -->
 # Spec: don't deduct public holidays
 
 ## Why

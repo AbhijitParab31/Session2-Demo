@@ -1,4 +1,4 @@
-<!-- About this file: written by the planner agent, then reviewed by a person. -->
+<!-- About this file: written with /spec-plan, then reviewed by a person. -->
 # Plan: don't deduct public holidays
 
 ## Files to change
