@@ -1,5 +1,5 @@
 <!-- About this file: the starting spec for the Leave Manager, written by the HR lead and the team, and reviewed.
-     /plan, /tasks and /implement build the app from it. -->
+     /spec-plan, /spec-tasks and /spec-implement build the app from it. -->
 # Spec: Leave Manager
 
 ## Why

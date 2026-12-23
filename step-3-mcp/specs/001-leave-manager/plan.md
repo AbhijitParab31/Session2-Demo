@@ -1,4 +1,4 @@
-<!-- About this file: written with /plan from spec.md, then reviewed by a person. -->
+<!-- About this file: written with /spec-plan from spec.md, then reviewed by a person. -->
 # Plan: Leave Manager
 
 ## Files to change

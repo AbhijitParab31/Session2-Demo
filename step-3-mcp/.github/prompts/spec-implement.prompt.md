@@ -2,7 +2,7 @@
 agent: 'agent'
 description: 'Step 4 of 4: do one task from tasks.md, test first, then stop'
 ---
-<!-- About this file: type /implement in Copilot Chat. It does ONE task, so you review each change before the next. -->
+<!-- About this file: type /spec-implement in Copilot Chat. It does ONE task, so you review each change before the next. -->
 Do task ${input:task:T1} from the folder ${input:folder:specs/001-leave-manager}.
 
 1. Read `spec.md`, `plan.md` and `tasks.md` in that folder.

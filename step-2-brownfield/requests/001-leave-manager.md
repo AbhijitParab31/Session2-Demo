@@ -1,4 +1,4 @@
-<!-- About this file: the original request from the HR lead. /specify turned it into specs/001-leave-manager/spec.md,
+<!-- About this file: the original request from the HR lead. /spec-write turned it into specs/001-leave-manager/spec.md,
      which the team then reviewed. It is here so you can see where the spec came from. -->
 # Request: a Leave Manager
 

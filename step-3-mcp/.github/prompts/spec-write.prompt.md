@@ -2,7 +2,7 @@
 agent: 'agent'
 description: 'Step 1 of 4: turn a request into a spec (what and why, no code)'
 ---
-<!-- About this file: type /specify in Copilot Chat. It writes spec.md and stops. It never writes code. -->
+<!-- About this file: type /spec-write in Copilot Chat. It writes spec.md and stops. It never writes code. -->
 Write a spec for the request in ${input:request:requests/001-leave-manager.md}.
 Put it in the folder ${input:folder:specs/001-leave-manager}.
 

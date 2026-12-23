@@ -18,7 +18,7 @@ All names, dates and numbers are made up.
 
 | Folder | Topic | What happens | Key moment | Time |
 | --- | --- | --- | --- | --- |
-| `step-1-greenfield` | Spec-driven, **new app** | A reviewed spec and empty projects. Run `/plan`, `/tasks` and `/implement` for task T1 | Copilot writes the test first, sees it fail, then makes it pass | 10 min |
+| `step-1-greenfield` | Spec-driven, **new app** | A reviewed spec and empty projects. Run `/spec-plan`, `/spec-tasks` and `/spec-implement` for task T1 | Copilot writes the test first, sees it fail, then makes it pass | 10 min |
 | `step-2-brownfield` | Spec-driven, **existing code**, with a **chain of agents** | The finished app from step 1, plus a request: don't deduct public holidays | Leave from 25 to 29 Jan 2027: **5 days → 4** (26 Jan is Republic Day) | 10 min |
 | `step-3-mcp` | **MCP** | The finished app from step 2, plus a C# MCP server that reuses the app's rules | Copilot books Rahul's leave as **4 days** after you click **Allow**; Meera is refused by the code | 10 min |
 
@@ -101,14 +101,14 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
    - the acceptance criteria written as **WHEN … THE SYSTEM SHALL …** with real dates and numbers ("each one becomes a test");
    - **Must not change**;
    - **Out of scope: public holidays** ("we'll come back to that in step 2").
-3. Open `.github/prompts/plan.prompt.md`. Point at the steps: "plan only, no code, stop for review".
+3. Open `.github/prompts/spec-plan.prompt.md`. Point at the steps: "plan only, no code, stop for review".
 
 **Copilot**
-1. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Type `/plan` and press **Enter**. Accept the suggested folder (`specs/001-leave-manager`).
+1. Open Copilot Chat (**Ctrl+Alt+I**), click **+** (New Chat), set the picker to **Agent**. Under the chat box, check the mode shows **Interactive**, not **Plan**. Type `/spec-plan` (not `/plan`, which starts VS Code's built-in Plan mode) and press **Enter**. Accept the suggested folder (`specs/001-leave-manager`).
    **Expect:** a new `plan.md` with a *Files to change* table (`WorkingDays.cs`, `JsonLeaveStore.cs`, `LeaveService.cs` and so on) and one test per acceptance criterion. Copilot stops and asks you to review. Click **Keep** (above the chat box).
-2. Type `/tasks` and press **Enter**. Accept the folder.
+2. Type `/spec-tasks` and press **Enter**. Accept the folder.
    **Expect:** `tasks.md` with about 4 tasks, each with *Files*, *Test first* and *Done when*. T1 is counting working days. Click **Keep**.
-3. Type `/implement` and press **Enter**. Accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
+3. Type `/spec-implement` and press **Enter**. Accept **T1** and the folder. Click **Allow** when it asks to run `dotnet test`.
    **Expect:** Copilot writes the tests first and runs them: they **fail** (or don't build yet). Then it writes `WorkingDays.cs` and runs `dotnet test` again: **all pass** (about 4 tests). It ticks T1 and stops.
 4. Say: "The other tasks run the same way, each reviewed. Here's the app with every task done." Then **File > Open Folder** → `step-2-brownfield`.
 5. **Terminal > Run Task > Run tests**. **Expect:** `Passed: 12`.
@@ -135,7 +135,7 @@ Each step follows the same pattern: **Open** the folder, **Check** the starting 
 3. Open `.github/agents/spec-writer.agent.md`. Point at `tools: ['read', 'search', 'edit']` (no terminal) and the `handoffs` section.
 
 **Copilot**
-1. Click **+** (New Chat). In the chat picker choose **spec-writer**. Type:
+1. Click **+** (New Chat). Under the chat box, check the mode shows **Interactive**, not **Plan**. In the agent picker choose **spec-writer**. Type:
    ```
    Write the spec for requests/002-public-holidays.md in the folder specs/002-public-holidays.
    ```
@@ -220,8 +220,9 @@ This puts every step folder back exactly as it is on GitHub. It keeps downloaded
 | --- | --- |
 | *running scripts is disabled* | The terminal is PowerShell. Use **Terminal > Run Task**, or open a **Command Prompt** terminal (arrow next to **+** in the Terminal panel). |
 | NuGet download errors on **Run tests** | The PC can't reach nuget.org. Ask IT for the company package feed or proxy settings. |
-| `/plan` (or another prompt) is not in the `/` list | You opened the wrong folder. Open `step-1-greenfield` itself, not the repository folder. |
+| `/spec-plan` (or another prompt) is not in the `/` list | You opened the wrong folder. Open `step-1-greenfield` itself, not the repository folder. |
 | The agents are not in the picker | You opened the wrong folder. Open `step-2-brownfield` itself. Then **Ctrl+Shift+P > Developer: Reload Window**. |
+| The answer says *Saved the plan to plan.md* but there's no `plan.md` in the spec folder | Someone typed `/plan`, which is VS Code's built-in **Plan mode**: it keeps its plan in chat memory, not in the project. Discard the changes, start a **new chat**, switch the mode under the chat box from **Plan** to **Interactive**, and use `/spec-plan` or the agents. |
 | Copilot goes off track in step 1 or 2 | Don't fix it live. Say "this is why a person reviews every step", then open the next folder. |
 | The MCP server stays on **Starting** or shows **0 tools** | Click **Stop**. Run **Terminal > Run Task > Run tests** to see any build error. Then click **Start** again. The first start can take 30 seconds. |
 | Copilot answers without calling a tool | Name the tool in the prompt ("use the search_policies tool"), and check the server shows **Running**. |

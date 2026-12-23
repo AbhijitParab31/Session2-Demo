@@ -1,4 +1,4 @@
-<!-- About this file: written with /tasks from plan.md. Each task was done with /implement and ticked. -->
+<!-- About this file: written with /spec-tasks from plan.md. Each task was done with /spec-implement and ticked. -->
 # Tasks: Leave Manager
 
 - [x] T1 Count working days

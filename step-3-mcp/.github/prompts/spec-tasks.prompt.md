@@ -2,7 +2,7 @@
 agent: 'agent'
 description: 'Step 3 of 4: split an approved plan into small tasks'
 ---
-<!-- About this file: type /tasks in Copilot Chat after you have reviewed plan.md. It writes tasks.md only. -->
+<!-- About this file: type /spec-tasks in Copilot Chat after you have reviewed plan.md. It writes tasks.md only. -->
 Split the plan in ${input:folder:specs/001-leave-manager} into tasks.
 
 1. Read `spec.md` and `plan.md` in that folder.

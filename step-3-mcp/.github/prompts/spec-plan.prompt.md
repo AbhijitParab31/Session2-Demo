@@ -2,7 +2,7 @@
 agent: 'agent'
 description: 'Step 2 of 4: turn an approved spec into a plan (how, no code yet)'
 ---
-<!-- About this file: type /plan in Copilot Chat after you have reviewed spec.md. It writes plan.md only. -->
+<!-- About this file: type /spec-plan in Copilot Chat after you have reviewed spec.md. It writes plan.md only. -->
 Write the plan for the spec in ${input:folder:specs/001-leave-manager}.
 
 1. Read `spec.md` in that folder, the repo instructions and the files the spec touches.
